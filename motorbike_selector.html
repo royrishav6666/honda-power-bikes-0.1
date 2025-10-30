@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motorbike Selection</title>
+    <!-- Load Tailwind CSS for modern, responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Light blue-gray background */
+            min-height: 100vh;
+        }
+        /* Ensures the grid wraps nicely on smaller screens */
+        @media (min-width: 768px) {
+            #selector-buttons {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 flex flex-col items-center justify-center">
+
+    <div class="max-w-3xl w-full bg-white p-6 md:p-10 rounded-2xl shadow-2xl">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800 border-b-2 pb-3 mb-2 border-indigo-100">
+                Which Model Do You Prefer?
+            </h1>
+            <p class="text-gray-600 mt-2 text-lg">
+                Select a bike to instantly view full specifications and pricing.
+            </p>
+        </header>
+
+        <!-- Motorbike Selection Buttons -->
+        <div id="selector-buttons" class="grid grid-cols-1 gap-6">
+
+            <!-- Option 1: SP160 -->
+            <!-- FIX: The secret code is now 'SP160' to match the key in the script -->
+            <button onclick="redirectToBike('SP160')" 
+                class="w-full p-6 rounded-xl border-4 border-indigo-500 bg-indigo-50 hover:bg-indigo-100 transition-all duration-300 shadow-lg flex flex-col items-center active:scale-[0.99] transform">
+                <div class="text-5xl mb-2">🏍️</div>
+                <h3 class="font-bold text-xl text-indigo-800">SP160 (Cruiser)</h3>
+                <p class="text-sm text-indigo-600 mt-1">a sporty and efficient 160cc commuter bike with a bold design, great mileage, and advanced features.</p>
+            </button>
+
+            <!-- Option 2: Hornet 2.0 -->
+            <!-- FIX: The secret code is now 'Hornet2.0' to match the key in the script -->
+            <button onclick="redirectToBike('Hornet2.0')"
+                class="w-full p-6 rounded-xl border-4 border-red-500 bg-red-50 hover:bg-red-100 transition-all duration-300 shadow-lg flex flex-col items-center active:scale-[0.99] transform">
+                <div class="text-5xl mb-2">🚀</div>
+                <h3 class="font-bold text-xl text-red-800">Hornet2.0 (Sport Bike)</h3>
+                <p class="text-sm text-red-600 mt-1">The Hornet 2.0 features dual channel ABS, disc brakes, hazard lights, and Honda selectable torque control for improved safety and control.</p>
+            </button>
+
+            <!-- Option 3: NX200 -->
+            <!-- FIX: The secret code is now 'NX200' to match the key in the script -->
+            <button onclick="redirectToBike('NX200')"
+                class="w-full p-6 rounded-xl border-4 border-green-500 bg-green-50 hover:bg-green-100 transition-all duration-300 shadow-lg flex flex-col items-center active:scale-[0.99] transform">
+                <div class="text-5xl mb-2">⛰️</div>
+                <h3 class="font-bold text-xl text-green-800">NX200 (Off-Road)</h3>
+                <p class="text-sm text-green-600 mt-1">Discover Honda NX 200 bike, a sporty urban explorer designed for dynamic rides.</p>
+            </button>
+
+            <!-- To add more options: Copy a button block, paste it here, and remember to update the URL map in the <script> below. -->
+        </div>
+    </div>
+
+    <script>
+        // FINAL: The URLs are correctly set to your official website links!
+        const bikeUrls = {
+            'SP160': 'https://vinayakhonda.in/sp-160/', 
+            'Hornet2.0': 'https://vinayakhonda.in/honda-hornet-2-bs-vi/', 
+            'NX200': 'https://vinayakhonda.in/nx200/',
+        };
+
+        window.redirectToBike = function(type) {
+            const url = bikeUrls[type];
+
+            if (url) {
+                // This redirects the customer to the selected bike's page on your official website.
+                window.location.href = url;
+            } else {
+                console.error(`Error: No redirection URL found for bike type: ${type}`);
+            }
+        }
+    </script>
+</body>
+</html>
